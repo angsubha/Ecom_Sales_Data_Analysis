@@ -1,25 +1,21 @@
-# 📊 E-Commerce Sales & Logistics Analytics
+# E-Commerce Sales & Logistics Analytics
 
-## 🎯 Business Problem
-An e-commerce business needs to understand its true commercial performance. Top-line revenue metrics often hide operational inefficiencies, particularly in shipping and logistics. This project aims to identify profitable regions, track revenue trends, and pinpoint areas of margin leakage through return rate analysis.
+## Business Problem
+Top-line e-commerce revenue often masks operational margin leaks in fulfillment and reverse logistics. This project analyzes 1,000 transactional records ($1.35M gross revenue) using MySQL and MS Excel to evaluate category mix, regional performance, and return rates.
 
-## 🚀 Project Overview
-This independent data analysis project processes 1,000 transactional records to extract actionable business insights. I utilized SQL for data extraction and aggregation, and Excel for data visualization and executive reporting.
+## Tech Stack
+* **Database:** MySQL
+* **Visualization & Reporting:** Microsoft Excel (Pivot Tables, Dashboard)
 
-## 🛠 Tech Stack
-* **Database Engine:** MySQL
-* **Visualization & Reporting:** Microsoft Excel (Pivot Tables, Dashboards)
-* **Concepts Applied:** Aggregation, Data Cleaning, Logistics Analysis
+## Project Files
+* `realistic_e_commerce_sales_data.csv` : Raw dataset containing 1,000 transaction and shipping records.
+* `ecom_sales_data_cleaning.sql` : MySQL scripts aggregating revenue by category, region, month, customer, and shipping status.
+* `Ecom_sales_data_analysis.xlsx` : Excel workbook with raw data, summary tables, and dashboard.
 
-## 📂 Project Files
-* `realistic_e_commerce_sales_data.csv`: The raw dataset containing transaction and logistics records.
-* `sales_analysis.sql`: The MySQL scripts written to aggregate revenue by category, region, and shipping status.
-* `Ecom_sales_data_analysis.xlsx`: The final interactive dashboard presenting the visual findings.
+## Key Business Insights
+1. **Category Concentration:** **Electronics** drove **89.2% ($1.20M)** of total gross revenue, making high-ticket fulfillment reliability critical to overall margins.
+2. **Regional Performance:** Revenue is evenly distributed across four regions, led by **East ($330K)**, followed closely by **North ($325K)**, **West ($323K)**, and **South ($301K)** (with 50 unattributed records).
+3. **Fulfillment & Margin Leakage:** Among orders with tracked shipping statuses, **32.4% (308 orders / $415.6K)** were marked `Returned`. High return volume in Electronics directly erodes net margin via reverse logistics costs.
 
-## 📊 Key Business Insights
-1. **Category Performance:** Electronics drove the highest gross volume, indicating strong market demand for high-ticket items.
-2. **Regional Strategy:** The West region outperformed others in total revenue, suggesting a highly effective regional distribution network.
-3. **Logistics & Margin Leakage:** By analyzing the `Shipping Status` metric, I identified a significant volume of 'Returned' orders. This metric is critical because high return rates on premium electronics directly erode profit margins through reverse logistics costs. 
-
-## 🧠 Strategic Conclusion
-While top-line sales are strong, the business must optimize its fulfillment operations. Investigating the root cause of the high return rates—whether due to product defects, shipping damage, or inaccurate descriptions—will be the highest leverage action to improve net profitability.
+## Strategic Recommendation
+Because the current dataset does not capture return reason codes, the highest-leverage next step is instrumenting mandatory return-reason tracking at checkout/support to separate product defects from transit damage and sizing/expectation mismatches.
